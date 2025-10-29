@@ -1,0 +1,134 @@
+<div class="container-fluid py-3">
+	<div class="row g-3">
+		<!-- List/Table - col-8 -->
+		<div class="col-12 col-lg-8">
+			<div class="card shadow-sm h-100">
+				<div class="card-header d-flex justify-content-between align-items-center">
+					<h6 class="mb-0">Vehicles</h6>
+					<div class="d-flex gap-2">
+						<input class="form-control form-control-sm" type="search" placeholder="Search..." [(ngModel)]="searchText" />
+						<button class="btn btn-sm btn-outline-secondary" (click)="onResetSearch()"><i class="fa fa-times"></i></button>
+					</div>
+				</div>
+				<div class="card-body p-0">
+					<div class="table-responsive">
+						<table class="table table-hover align-middle mb-0">
+							<thead class="table-light">
+								<tr>
+									<th>Reg No</th>
+									<th>Brand</th>
+									<th>Model</th>
+									<th>Year</th>
+									<th>Color</th>
+									<th>Daily Rate</th>
+									<th class="text-center">Image</th>
+									<th class="text-end">Actions</th>
+								</tr>
+							</thead>
+							<tbody>
+@for (car of vehicles; track car.CarId) {
+								<tr>
+									<td class="fw-semibold">{{ car.RegNo }}</td>
+									<td>{{ car.Brand }}</td>
+									<td>{{ car.Model }}</td>
+									<td>{{ car.Year }}</td>
+									<td>
+										<span class="badge bg-light text-dark border">{{ car.Color }}</span>
+									</td>
+									<td>
+										<span class="fw-semibold">₹ {{ car.DailyRate | number:'1.0-0' }}</span>
+									</td>
+									<td class="text-center">
+										<img [src]="car.CarImage || 'https://via.placeholder.com/48x32?text=Car'" alt="car" class="rounded" width="48" height="32">
+									</td>
+									<td class="text-end">
+										<button class="btn btn-sm btn-outline-primary me-1" (click)="onEdit(car)"><i class="fa fa-pencil"></i></button>
+										<button type="button" class="btn btn-sm btn-outline-danger" (click)="onDeleteCarById(car.CarId)"><i class="fa fa-trash"></i></button>
+									</td>
+								</tr>
+}@empty {
+								<tr>
+									<td colspan="8" class="text-center py-4 text-muted">No vehicles yet</td>
+								</tr>
+}
+							</tbody>
+						</table>
+					</div>
+				</div>
+				<div class="card-footer d-flex justify-content-between align-items-center">
+					<small class="text-muted">Total: {{ (vehicles || []).length }} vehicles</small>
+					<div class="btn-group btn-group-sm" role="group">
+						<button type="button" class="btn btn-outline-secondary" disabled><i class="fa fa-chevron-left"></i></button>
+						<button type="button" class="btn btn-outline-secondary" disabled><i class="fa fa-chevron-right"></i></button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Form - col-4 -->
+		<div class="col-12 col-lg-4">
+			<div class="card shadow-sm h-100">
+				<div class="card-header">
+					<h6 class="mb-0">{{ formMode === 'create' ? 'Add Vehicle' : 'Update Vehicle' }}</h6>
+				</div>
+				<div class="card-body">
+					<form (ngSubmit)="onSubmit()" #vehicleForm="ngForm">
+						<div class="mb-3">
+							<label class="form-label">Registration No</label>
+							<input class="form-control" name="RegNo" [(ngModel)]="vehicle.RegNo" required />
+						</div>
+						<div class="row g-2">
+							<div class="col-6">
+								<label class="form-label">Brand</label>
+								<input class="form-control" name="Brand" [(ngModel)]="vehicle.Brand" required />
+							</div>
+							<div class="col-6">
+								<label class="form-label">Model</label>
+								<input class="form-control" name="Model" [(ngModel)]="vehicle.Model" required />
+							</div>
+						</div>
+						<div class="row g-2 mt-1">
+							<div class="col-6">
+								<label class="form-label">Year</label>
+								<input type="number" class="form-control" name="Year" [(ngModel)]="vehicle.Year" min="1950" max="2100" required />
+							</div>
+							<div class="col-6">
+								<label class="form-label">Color</label>
+								<input class="form-control" name="Color" [(ngModel)]="vehicle.Color" required />
+							</div>
+						</div>
+						<div class="row g-2 mt-1">
+							<div class="col-6">
+								<label class="form-label">Daily Rate</label>
+								<div class="input-group">
+									<span class="input-group-text">₹</span>
+									<input type="number" class="form-control" name="DailyRate" [(ngModel)]="vehicle.DailyRate" min="0" step="1" required />
+								</div>
+							</div>
+							<div class="col-6">
+								<label class="form-label">Car Image URL</label>
+								<input class="form-control" name="CarImage" [(ngModel)]="vehicle.CarImage" />
+							</div>
+						</div>
+						<div class="mt-2">
+@if (formMode === 'create') {
+							<button type="button" class="btn btn-primary w-100" [disabled]="vehicleForm.invalid" (click)="onSaveCar()">
+								<i class="fa fa-save"></i>
+								<span class="ms-2">Save</span>
+							</button>
+} @else {
+							<button type="button" (click)="onUpdateCar()" class="btn btn-warning">
+								<i class="fa fa-save"></i> Update
+							</button>
+}
+						</div>
+						<div class="d-flex justify-content-between mt-2">
+							<button class="btn btn-outline-secondary" type="button" (click)="onClear()"><i class="fa fa-undo"></i> Clear</button>
+							<button class="btn btn-outline-danger" type="button" *ngIf="formMode === 'update'" (click)="onCancelEdit()"><i class="fa fa-times"></i> Cancel</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

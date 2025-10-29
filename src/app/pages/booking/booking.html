@@ -1,0 +1,137 @@
+<div class="container-fluid py-3">
+    <div class="row g-3">
+        <!-- List - col-8 -->
+        <div class="col-12 col-lg-8">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-warning d-flex justify-content-between align-items-center py-2">
+                    <h6 class="mb-0 text-dark fw-bold">Bookings</h6>
+                    <div class="d-flex gap-2">
+                        <input class="form-control form-control-sm" type="search" placeholder="Search..." [value]="searchText" (input)="searchText = $any($event.target).value" />
+                        <button class="btn btn-sm btn-outline-dark" (click)="onResetSearch()"><i class="fa fa-times"></i></button>
+                    </div>
+                </div>
+                <div class="card-body p-2">
+                    <div class="booking-cards-container">
+@for (booking of bookings; track booking.BookingId) {
+                        <div class="booking-card-compact">
+                            <div class="booking-header">
+                                <span class="booking-id">#{{ booking.BookingId }}</span>
+                                <span class="booking-date"><i class="fa fa-calendar"></i> {{ booking.BookingDate | date:'dd/MM/yy' }}</span>
+                            </div>
+                            <div class="booking-content">
+                                <div class="customer-section">
+                                    <div class="customer-name"><i class="fa fa-user"></i> {{ booking.CustomerName }}</div>
+                                    <div class="customer-details">
+                                        <span class="detail-item"><i class="fa fa-map-marker"></i> {{ booking.CustomerCity }}</span>
+                                        <span class="detail-item"><i class="fa fa-phone"></i> {{ booking.MobileNo }}</span>
+                                    </div>
+                                </div>
+                                <div class="booking-meta">
+                                    <div class="car-info">
+                                        <i class="fa fa-car"></i> {{ getCarName(booking.CarId) }}
+                                    </div>
+                                    <div class="amount-section">
+                                        <span class="amount">₹{{ booking.TotalBillAmount | number:'1.0-0' }}</span>
+                                        @if (booking.Discount > 0) {
+                                            <span class="discount">-₹{{ booking.Discount }}</span>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+}@empty {
+                        <div class="empty-state">
+                            <i class="fa fa-calendar-o fa-3x"></i>
+                            <p>No bookings yet</p>
+                        </div>
+}
+                    </div>
+                </div>
+                <div class="card-footer py-2">
+                    <small class="text-muted">Total: {{ (bookings || []).length }} bookings</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form - col-4 -->
+        <div class="col-12 col-lg-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-warning py-2">
+                    <h6 class="mb-0 text-dark fw-bold">New Booking</h6>
+                </div>
+                <div class="card-body">
+                    <form [formGroup]="bookingForm" (ngSubmit)="onSaveBooking()">
+                        <!-- Customer Details Row 1 -->
+                        <div class="row g-2 mb-2">
+                            <div class="col-6">
+                                <label class="form-label small mb-1">Customer Name</label>
+                                <input class="form-control form-control-sm" formControlName="CustomerName" />
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small mb-1">City</label>
+                                <input class="form-control form-control-sm" formControlName="CustomerCity" />
+                            </div>
+                        </div>
+                        
+                        <!-- Contact Details Row 2 -->
+                        <div class="row g-2 mb-2">
+                            <div class="col-6">
+                                <label class="form-label small mb-1">Mobile No</label>
+                                <input class="form-control form-control-sm" formControlName="MobileNo" />
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small mb-1">Email</label>
+                                <input type="email" class="form-control form-control-sm" formControlName="Email" />
+                            </div>
+                        </div>
+
+                        <!-- Car & Date Row 3 -->
+                        <div class="row g-2 mb-2">
+                            <div class="col-6">
+                                <label class="form-label small mb-1">Select Car</label>
+                                <select class="form-select form-select-sm" formControlName="CarId">
+                                    <option value="0">Choose Car...</option>
+                                    @for (car of cars; track car.CarId) {
+                                        <option [value]="car.CarId">{{ car.Brand }} {{ car.Model }}</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small mb-1">Booking Date</label>
+                                <input type="date" class="form-control form-control-sm" formControlName="BookingDate" />
+                            </div>
+                        </div>
+
+                        <!-- Amount & Discount Row 4 -->
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label class="form-label small mb-1">Total Amount</label>
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text">₹</span>
+                                    <input type="number" class="form-control" formControlName="TotalBillAmount" />
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small mb-1">Discount</label>
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text">₹</span>
+                                    <input type="number" class="form-control" formControlName="Discount" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-warning btn-sm" [disabled]="bookingForm.invalid">
+                                <i class="fa fa-save"></i> Save Booking
+                            </button>
+                            <button class="btn btn-outline-secondary btn-sm" type="button" (click)="onClear()">
+                                <i class="fa fa-undo"></i> Clear
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

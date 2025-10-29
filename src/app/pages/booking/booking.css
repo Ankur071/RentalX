@@ -1,0 +1,145 @@
+/* Booking Page Styles */
+.card {
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card-header.bg-warning {
+  background-color: #ffc107 !important;
+  border-bottom: 2px solid #ffca2c;
+}
+
+.card-header h6 {
+  font-weight: 600;
+  color: #212529 !important;
+}
+
+/* Booking Cards Styles */
+.booking-cards-container {
+  max-height: calc(100vh - 280px);
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+.booking-cards-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.booking-cards-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.booking-cards-container::-webkit-scrollbar-thumb {
+  background: #ffc107;
+  border-radius: 10px;
+}
+
+.booking-card-compact {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-left: 3px solid #ffc107;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  transition: all 0.2s ease;
+  font-size: 0.85rem;
+}
+
+.booking-card-compact:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transform: translateY(-1px);
+}
+
+.booking-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-left: 4px solid #ffc107 !important;
+}
+
+.booking-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.booking-card .card-body {
+  padding: 1rem !important;
+}
+
+.booking-id .badge {
+  font-size: 0.8rem;
+  border-radius: 6px;
+}
+
+.customer-info h6 {
+  color: #0d6efd !important;
+  font-size: 1rem;
+}
+
+.customer-info .text-muted {
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.car-info {
+  color: #17a2b8;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.car-info i {
+  margin-right: 4px;
+}
+
+.amount-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.amount {
+  font-weight: 700;
+  color: #28a745;
+  font-size: 1rem;
+}
+
+.discount {
+  font-size: 0.7rem;
+  color: #28a745;
+  background: #d4edda;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #999;
+}
+
+.empty-state i {
+  margin-bottom: 15px;
+  opacity: 0.5;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/* Form Styling */
+.form-label {
+  font-weight: 500;
+  color: #555;
+}
+
+.form-control-sm,
+.form-select-sm {
+  font-size: 0.875rem;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .booking-cards-container {
+    max-height: 400px;
+  }
+}

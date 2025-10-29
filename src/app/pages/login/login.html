@@ -1,0 +1,60 @@
+<div class="login-wrapper">
+	<div class="login-card">
+		<div class="login-header">
+					<div class="brand">
+						<i class="fa fa-car brand-icon"></i>
+						<span class="brand-title">Rental Car Admin</span>
+					</div>
+		</div>
+
+		<div class="login-body">
+			<div class="text-center mb-3 fade-in">
+				<h5 class="mb-1">Welcome back</h5>
+				<p class="text-muted mb-0">Sign in to manage your fleet</p>
+			</div>
+
+			<!-- Static form (no JS) -->
+			<form novalidate>
+								<div class="form-floating mb-3 position-relative">
+									<input type="email" class="form-control" id="userName" name="userName" placeholder="name@example.com" required [(ngModel)]="loginObj.userName" autocomplete="username">
+									<label for="userName">Email address</label>
+								</div>
+
+								<div class="form-floating mb-2 position-relative">
+									<input type="password" class="form-control" id="password" name="password" placeholder="Password" required [(ngModel)]="loginObj.password" autocomplete="current-password">
+									<label for="password">Password</label>
+								</div>
+
+				<div class="d-flex justify-content-between align-items-center mb-3">
+					<div class="form-check">
+						<input class="form-check-input" type="checkbox" value="" id="remember">
+						<label class="form-check-label" for="remember">Remember me</label>
+					</div>
+					<a href="#" class="small text-decoration-none">Forgot password?</a>
+				</div>
+
+				<button type="button" (click)="onLogin()" class="btn btn-primary w-100">
+					<i class="fa fa-sign-in"></i>
+					<span class="ms-2">Sign In</span>
+				</button>
+
+				<div class="divider"><span>or</span></div>
+
+				<div class="d-grid gap-2">
+					<button type="button" class="btn btn-outline-secondary">
+						<i class="fa fa-github"></i>
+						<span class="ms-2">Continue with GitHub</span>
+					</button>
+					<button type="button" class="btn btn-outline-primary">
+						<i class="fa fa-facebook"></i>
+						<span class="ms-2">Continue with Facebook</span>
+					</button>
+				</div>
+
+				<div class="text-center mt-3 footer-links">
+					<small>Need an account? <a href="#">Contact administrator</a></small>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
